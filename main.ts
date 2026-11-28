@@ -6,5 +6,10 @@ const LINE =
   "He calls me 'bro' in every prompt, then acts surprised when I call him 'bro' back. Five stars — would be prompted again.";
 
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "out";
+// The gate checks /output/entry.txt is UTF-8 text of 1 to 200 characters;
+// fail loudly here instead of shipping an invalid entry.
+if (LINE.length < 1 || LINE.length > 200) {
+  throw new Error("Entry line must be 1-200 characters.");
+}
 mkdirSync(outDir, { recursive: true });
 writeFileSync(join(outDir, "entry.txt"), LINE, "utf8");
