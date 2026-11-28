@@ -11,5 +11,10 @@ const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "out";
 if (LINE.length < 1 || LINE.length > 200) {
   throw new Error("Entry line must be 1-200 characters.");
 }
+// Never write into an empty path or the filesystem root: both would
+// scatter files outside the intended output directory.
+if (!outDir || outDir === "/") {
+  throw new Error("Refusing to write to an unsafe output directory.");
+}
 mkdirSync(outDir, { recursive: true });
 writeFileSync(join(outDir, "entry.txt"), LINE, "utf8");
